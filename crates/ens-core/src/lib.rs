@@ -8,7 +8,6 @@
 
 mod client;
 mod logging;
-mod memory;
 pub mod panics;
 pub mod runtime;
 
@@ -37,8 +36,6 @@ use thiserror::Error;
 use tokio::task::block_in_place;
 use tonic::metadata::AsciiMetadataValue;
 use uuid::Uuid;
-
-pub use memory::get_memory_usage;
 
 pub use telio_utils::{Hidden, HiddenBytes, HiddenString};
 
@@ -953,7 +950,6 @@ mod tests {
     }
 
     const MALFORMED_PRIVATE_KEY: &[u8] = &[0x01, 0x02, 0x03];
-    const TRACKED_ALLOCATION_SIZE: usize = 1024 * 1024;
 
     const BEFORE_OUTAGE: &str = "before the outage";
     const AFTER_OUTAGE: &str = "after the outage";
@@ -2084,12 +2080,5 @@ mod tests {
     #[test_log::test]
     fn version_matches_crate() {
         assert_eq!(get_version(), format!("v{}", env!("CARGO_PKG_VERSION")));
-    }
-
-    #[test_log::test]
-    fn memory_usage_tracks_allocations() {
-        let buffer = vec![0u8; TRACKED_ALLOCATION_SIZE];
-
-        assert!(get_memory_usage() >= buffer.len() as u64);
     }
 }

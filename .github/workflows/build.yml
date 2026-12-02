@@ -472,7 +472,7 @@ jobs:
       trigger-token: ${{ secrets.CODEHUB_TOKEN }}
       project-id: ${{ secrets.CODEHUB_PROJECT_ID }}
     with:
-      triggered-ref: master
+      triggered-ref: LLT-7957_add_gradle_cache
       cancel-outdated-pipelines: ${{ github.ref_name != 'main' }}
       variables: |
         GITHUB_RUN_ID=${{ github.run_id }}

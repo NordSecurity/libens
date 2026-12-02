@@ -9,6 +9,7 @@ ignore = [
     "RUSTSEC-2025-0141", # bincode is unmaintained
     "RUSTSEC-2026-0374", # basic-toml is unmaintained
     "RUSTSEC-2026-0543", # chrono is unmaintained
+    "RUSTSEC-2026-0620", # curve25519-dalek AVX-512 bug, temporary fix for LLT-7829 ToDo: bump crypto_box in libens and libtelio, x25519-dalek in libtelio
 ]
 
 [licenses]

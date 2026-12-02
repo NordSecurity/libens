@@ -5,7 +5,7 @@ use std::sync::Arc;
 
 use assert_matches::assert_matches;
 use ens_core::{
-    deinit, get_memory_usage, get_version, init, Connection, ConnectionErrorNotification,
+    deinit, get_version, init, Connection, ConnectionErrorNotification,
     ConnectionErrorNotificationKind, EnsError,
 };
 use llt_proto::ens::{ConnectionError, Error as EnsProtoError};
@@ -79,9 +79,8 @@ fn nothing_works_after_deinit() {
     assert_matches!(connection.shutdown(), Ok(()));
     assert_eq!(callback.disconnects.lock().len(), 1);
 
-    // Both can be used before init/after deinit:
+    // Can be used before init/after deinit:
     assert!(get_version().starts_with('v'));
-    let _ = get_memory_usage();
 
     init(APP_VERSION.to_owned()).unwrap();
 

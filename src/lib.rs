@@ -6,7 +6,20 @@
 
 use std::net::SocketAddr;
 
+use ens_core::panics::catch_panic;
+use telio_utils::memtrack::TrackingAllocator;
+
 pub use ens_core::*;
+
+// Counts Rust heap allocations made by libens
+#[global_allocator]
+static ALLOC: TrackingAllocator = TrackingAllocator::new();
+
+/// Get number of bytes currently allocated on the Rust heap by libens
+#[must_use]
+pub fn get_memory_usage() -> u64 {
+    catch_panic(|| ALLOC.allocated(), 0)
+}
 
 #[cfg(doc)]
 pub mod integration_guide {

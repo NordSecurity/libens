@@ -24,10 +24,15 @@ use rustls::{
     crypto::aws_lc_rs::{default_provider, hpke::ALL_SUPPORTED_SUITES, kx_group::X25519MLKEM768},
     pki_types::{CertificateDer, EchConfigListBytes, ServerName},
 };
+use telio_utils::memtrack::TrackingAllocator;
 use tokio::net::TcpStream;
 use tokio_rustls::TlsConnector;
 
 use crate::api::{ApiClient, Server, Technology};
+
+// CLI uses ens-core directly, not libens, so it needs its own allocator
+#[global_allocator]
+static ALLOC: TrackingAllocator = TrackingAllocator::new();
 
 const EXIT_ECH_BOOTSTRAP_FAILED: i32 = 1;
 const DEFAULT_ROOT_CERTIFICATE: &[u8] = include_bytes!("../../data/default_root_certificate.der");
@@ -220,7 +225,7 @@ fn main() {
     let app_version = format!("{name}/v{version}");
     ens::init(app_version.clone()).unwrap();
     info!("version: {}", ens::get_version());
-    info!("memory usage: {}", ens::get_memory_usage());
+    info!("memory usage: {}", ALLOC.allocated());
 
     let api_client = ApiClient::new(&app_version).unwrap();
 

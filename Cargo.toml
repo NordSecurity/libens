@@ -21,6 +21,7 @@ name = "ens"
 
 [dependencies]
 ens-core = { path = "crates/ens-core" }
+telio-utils = { git = "https://github.com/NordSecurity/libtelio.git", rev = "e9da624edff65ab13a16dc06157d1afa685c9f56" }
 uniffi = { version = "0.28.3" }
 
 [build-dependencies]

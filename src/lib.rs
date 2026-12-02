@@ -64,3 +64,31 @@ impl UniffiCustomTypeConverter for HiddenBytes {
         obj.0.clone()
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // with_capacity doesn't touch the pages, so the big block is cheap
+    const BLOCK: usize = 256 * 1024 * 1024;
+    const MIN_CHANGE: u64 = (BLOCK / 2) as u64;
+
+    #[test]
+    fn memory_usage_tracks_allocations() {
+        let before = get_memory_usage();
+        let block: Vec<u8> = std::hint::black_box(Vec::with_capacity(BLOCK));
+        let allocated = get_memory_usage();
+
+        drop(block);
+        let freed = get_memory_usage();
+
+        assert!(
+            allocated >= before + MIN_CHANGE,
+            "memory usage should grow after allocation: before {before}, after {allocated}"
+        );
+        assert!(
+            freed + MIN_CHANGE <= allocated,
+            "memory usage should drop after free: allocated {allocated}, freed {freed}"
+        );
+    }
+}

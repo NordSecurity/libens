@@ -13,6 +13,7 @@ reqwest = { version = "0.13.5", features = ["gzip", "json"] }
 rustls = { version = "0.23.46", default-features = false, features = ["aws_lc_rs", "logging"] }
 serde = "1.0.229"
 serde_json = "1.0.154"
+telio-utils = { git = "https://github.com/NordSecurity/libtelio.git", branch = "LLT-7858_telio-memtrack" }
 thiserror = "2.0.21"
 tokio = { version = "1.54.1", features = ["net"] }
 tokio-rustls = { version = "0.26.6", default-features = false }

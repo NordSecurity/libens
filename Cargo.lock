@@ -980,6 +980,7 @@ dependencies = [
  "rustls",
  "serde",
  "serde_json",
+ "telio-utils",
  "thiserror 2.0.21",
  "tokio",
  "tokio-rustls",
@@ -1847,6 +1848,7 @@ name = "libens"
 version = "0.1.0"
 dependencies = [
  "ens-core",
+ "telio-utils",
  "uniffi",
  "winresource",
 ]

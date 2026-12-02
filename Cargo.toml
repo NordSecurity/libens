@@ -21,6 +21,7 @@ name = "ens"
 
 [dependencies]
 ens-core = { path = "crates/ens-core" }
+telio-utils = { git = "https://github.com/NordSecurity/libtelio.git", branch = "LLT-7858_telio-memtrack" }
 uniffi = { version = "0.28.3" }
 
 [build-dependencies]

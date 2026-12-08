@@ -80,7 +80,7 @@ class EnsRemote:
         self._sessions = {}
 
     @plain_errors
-    def connect(  # noqa: PLR0913
+    def connect(  # noqa: PLR0913, PLR0917
         self,
         address,
         private_key,

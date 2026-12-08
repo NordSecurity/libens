@@ -4,7 +4,7 @@ version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = [
     "aiohttp==3.12.14",
-    "cryptography==45.0.5",
+    "cryptography==51.0.1",
     "pyro5==5.15",
     "pytest==8.3.3",
     "pytest-asyncio==0.24.0",

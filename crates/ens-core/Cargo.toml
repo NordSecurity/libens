@@ -2,23 +2,21 @@
 name = "ens-core"
 version = "0.2.0"
 edition = "2021"
-rust-version = "1.82"
+rust-version = "1.99.1"
 license = "UNLICENSED"
 publish = false
 authors = ["LLT TCP team"]
 
 [dependencies]
-telio-utils = { git = "https://github.com/NordSecurity/libtelio.git", rev="d65e452e6fc37ab2f5cc18ef72a40f50f9506785" }
-telio-sockets = { git = "https://github.com/NordSecurity/libtelio.git", rev="d65e452e6fc37ab2f5cc18ef72a40f50f9506785" }
-telio-crypto = { git = "https://github.com/NordSecurity/libtelio.git", rev="d65e452e6fc37ab2f5cc18ef72a40f50f9506785" }
+telio-utils = { git = "https://github.com/NordSecurity/libtelio.git", rev="e9da624edff65ab13a16dc06157d1afa685c9f56" }
+telio-sockets = { git = "https://github.com/NordSecurity/libtelio.git", rev="e9da624edff65ab13a16dc06157d1afa685c9f56" }
+telio-crypto = { git = "https://github.com/NordSecurity/libtelio.git", rev="e9da624edff65ab13a16dc06157d1afa685c9f56" }
 tokio = { version = "1.54.1", default-features = false, features = ["macros", "rt-multi-thread", "sync", "time"] }
-parking_lot = "0.12.5"
+parking_lot = "0.13.0"
 llt-proto = { git = "https://github.com/NordSecurity/llt-proto.git", tag = "v2.0.0" }
 thiserror = { version = "2", default-features = false }
 log = { version = "0.4.35", default-features = false, features = ["std"] }
-# later libc versions make several Apple items available only for macOS, which breaks `nix` compilation for iOS and tvOS
-libc = "=0.2.189"
-built = { version = "0.8.1", default-features = false }
+built = { version = "0.9.0", default-features = false }
 rustls = { version = "0.23.46", default-features = false, features = ["aws_lc_rs"] }
 tonic = { version = "0.14.9", default-features = false }
 http = { version = "1.5.0", default-features = false }
@@ -39,15 +37,15 @@ rand = "0.10.3"
 empty-line-after-doc-comments = "allow"
 
 [build-dependencies]
-built = { version = "0.8.1", features = ["chrono", "git2"] }
+built = { version = "0.9.0", features = ["jiff", "git2"] }
 
 [dev-dependencies]
 assert_matches = "1.5.0"
 bstr = { version = "1.13.1", default-features = false }
 ens-stub = { path = "../ens-stub" }
 rcgen = { version = "0.14.10", default-features = false, features = ["pem", "aws_lc_rs"]}
-rstest = { version = "0.28.0", default-features = false }
+rstest = { version = "0.29.1", default-features = false }
 test-log = "0.2.21"
 tonic = { version = "0.14.9", features = ["tls-aws-lc"] }
-telio-utils = { git = "https://github.com/NordSecurity/libtelio.git", rev="d65e452e6fc37ab2f5cc18ef72a40f50f9506785", features = ["mockall"]  }
+telio-utils = { git = "https://github.com/NordSecurity/libtelio.git", rev="e9da624edff65ab13a16dc06157d1afa685c9f56", features = ["mockall"]  }
 

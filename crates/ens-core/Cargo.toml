@@ -2,7 +2,7 @@
 name = "ens-core"
 version = "0.2.0"
 edition = "2021"
-rust-version = "1.82"
+rust-version = "1.95"
 license = "UNLICENSED"
 publish = false
 authors = ["LLT TCP team"]
@@ -12,7 +12,7 @@ telio-utils = { git = "https://github.com/NordSecurity/libtelio.git", rev="e9da6
 telio-sockets = { git = "https://github.com/NordSecurity/libtelio.git", rev="e9da624edff65ab13a16dc06157d1afa685c9f56" }
 telio-crypto = { git = "https://github.com/NordSecurity/libtelio.git", rev="e9da624edff65ab13a16dc06157d1afa685c9f56" }
 tokio = { version = "1.54.1", default-features = false, features = ["macros", "rt-multi-thread", "sync", "time"] }
-parking_lot = "0.12.5"
+parking_lot = "0.13.0"
 llt-proto = { git = "https://github.com/NordSecurity/llt-proto.git", tag = "v2.0.0" }
 thiserror = { version = "2", default-features = false }
 log = { version = "0.4.35", default-features = false, features = ["std"] }

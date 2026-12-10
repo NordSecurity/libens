@@ -2,7 +2,7 @@
 name = "ens-stub"
 version = "0.2.0"
 edition = "2021"
-rust-version = "1.95"
+rust-version = "1.99.1"
 license = "UNLICENSED"
 publish = false
 authors = ["LLT TCP team"]

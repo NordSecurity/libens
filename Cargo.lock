@@ -1901,8 +1901,8 @@ checksum = "47d9d19d1d6efa0109d2f65ff4c85cddd50bd572e5a00127ab10987290bcefae"
 
 [[package]]
 name = "llt-proto"
-version = "2.0.0"
-source = "git+https://github.com/NordSecurity/llt-proto.git?tag=v2.0.0#2163ba60b8831441119a1526949db75b4bc2b8e3"
+version = "2.0.2"
+source = "git+https://github.com/NordSecurity/llt-proto.git?tag=v2.0.2#90dccada6c3763ad7b728ac2dfe3a87a2e852983"
 dependencies = [
  "anyhow",
  "prost",

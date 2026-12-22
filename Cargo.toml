@@ -15,13 +15,18 @@ members = [
     "crates/ens-stub",
 ]
 
+[workspace.dependencies]
+telio-utils = { git = "https://github.com/NordSecurity/libtelio.git", rev = "e9da624edff65ab13a16dc06157d1afa685c9f56" }
+telio-sockets = { git = "https://github.com/NordSecurity/libtelio.git", rev = "e9da624edff65ab13a16dc06157d1afa685c9f56" }
+telio-crypto = { git = "https://github.com/NordSecurity/libtelio.git", rev = "e9da624edff65ab13a16dc06157d1afa685c9f56" }
+
 [lib]
 crate-type = ["cdylib"]
 name = "ens"
 
 [dependencies]
 ens-core = { path = "crates/ens-core" }
-telio-utils = { git = "https://github.com/NordSecurity/libtelio.git", rev = "e9da624edff65ab13a16dc06157d1afa685c9f56" }
+telio-utils.workspace = true
 uniffi = { version = "0.28.3" }
 
 [build-dependencies]

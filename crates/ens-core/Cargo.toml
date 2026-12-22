@@ -8,9 +8,9 @@ publish = false
 authors = ["LLT TCP team"]
 
 [dependencies]
-telio-utils = { git = "https://github.com/NordSecurity/libtelio.git", rev="e9da624edff65ab13a16dc06157d1afa685c9f56" }
-telio-sockets = { git = "https://github.com/NordSecurity/libtelio.git", rev="e9da624edff65ab13a16dc06157d1afa685c9f56" }
-telio-crypto = { git = "https://github.com/NordSecurity/libtelio.git", rev="e9da624edff65ab13a16dc06157d1afa685c9f56" }
+telio-utils.workspace = true
+telio-sockets.workspace = true
+telio-crypto.workspace = true
 tokio = { version = "1.54.1", default-features = false, features = ["macros", "rt-multi-thread", "sync", "time"] }
 parking_lot = "0.13.0"
 llt-proto = { git = "https://github.com/NordSecurity/llt-proto.git", tag = "v2.0.0" }
@@ -47,5 +47,5 @@ rcgen = { version = "0.14.10", default-features = false, features = ["pem", "aws
 rstest = { version = "0.29.1", default-features = false }
 test-log = "0.2.21"
 tonic = { version = "0.14.9", features = ["tls-aws-lc"] }
-telio-utils = { git = "https://github.com/NordSecurity/libtelio.git", rev="e9da624edff65ab13a16dc06157d1afa685c9f56", features = ["mockall"]  }
+telio-utils = { workspace = true, features = ["mockall"] }
 
